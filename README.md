@@ -1,45 +1,27 @@
-<div align="center">
+# 🎬 Local Video Tools for LM Studio
 
-# 🎬 [Local Video Tools for LM Studio](https://github.com/sahansera/lmstudio-local-video-tools)
+**Inspect, trim and convert videos with your local AI.**
 
-### Reliable video processing for your local AI.
+An open-source, native LM Studio plugin powered by FFmpeg. Process videos on your own machine, use hardware acceleration when available, and run long conversions in the background without blocking a model's tool call.
 
-Inspect, trim, convert, and manage long-running FFmpeg jobs directly from LM Studio — **locally**, with **hardware acceleration**, and without holding one AI tool call open for the duration of a video encode.
+**[View on GitHub ↗](https://github.com/sahansera/lmstudio-local-video-tools)** · [LM Studio Hub](https://lmstudio.ai/sahansera/local-video-tools) · [Report an issue](https://github.com/sahansera/lmstudio-local-video-tools/issues)
 
-[![Release](https://img.shields.io/github/v/tag/sahansera/lmstudio-local-video-tools?style=for-the-badge&label=Release&color=brightgreen)](https://github.com/sahansera/lmstudio-local-video-tools/releases/tag/v0.1.3)
-[![CI](https://img.shields.io/github/actions/workflow/status/sahansera/lmstudio-local-video-tools/test.yml?branch=main&style=for-the-badge&label=Build)](https://github.com/sahansera/lmstudio-local-video-tools/actions/workflows/test.yml)
-[![License](https://img.shields.io/github/license/sahansera/lmstudio-local-video-tools?style=for-the-badge&color=brightgreen&cacheSeconds=300)](LICENSE)
-![LM Studio](https://img.shields.io/badge/LM%20Studio-Native%20Plugin-6C5CE7?style=for-the-badge)
-![FFmpeg](https://img.shields.io/badge/FFmpeg-Local-007808?style=for-the-badge&logo=ffmpeg&logoColor=white)
+Native LM Studio plugin · Local processing · MIT licence · Early preview
 
-[![Add to LM Studio](https://img.shields.io/badge/Add%20to-LM%20Studio-6C5CE7?style=for-the-badge)](https://lmstudio.ai/sahansera/local-video-tools)
+[Latest release](https://github.com/sahansera/lmstudio-local-video-tools/releases/latest) · [Build status](https://github.com/sahansera/lmstudio-local-video-tools/actions/workflows/test.yml) · [Changelog](https://github.com/sahansera/lmstudio-local-video-tools/blob/main/CHANGELOG.md)
 
-[Try the prompts](#-try-these-prompts) · [Install](#-quick-start) · [How it works](#-how-it-works) · [Latest release](https://github.com/sahansera/lmstudio-local-video-tools/releases/tag/v0.1.3) · [Roadmap](docs/roadmap.md)
+## Try it in LM Studio
 
-</div>
+Attach a video to your conversation, enable Local Video Tools, and ask your model:
 
-> **v0.1.3 Early Preview is out.** This presentation-focused release adds a clearer plugin icon, direct LM Studio Hub installation guidance, and sharper positioning around reliable background video processing. Runtime behavior is unchanged from v0.1.2.
+- **Inspect:** "Tell me the codec, resolution, duration and frame rate of this video."
+- **Trim:** "Cut seconds 2 to 10 without re-encoding, if possible."
+- **Precise clip:** "Create an accurate clip from exactly 2.0 to 10.0 seconds."
+- **Convert:** "Convert this video to a 1920px-wide H.264 MP4 using hardware acceleration if available."
+- **Track progress:** "Check the status of that video conversion."
+- **Cancel:** "Cancel that video conversion."
 
-> **What this is:** a reliable local execution layer for concrete video operations. **The model decides what operation to request; FFmpeg does the actual media processing locally.**
-
----
-
-## 💬 Try these prompts
-
-Attach a video in LM Studio and talk to it naturally:
-
-| What you want | Ask your local model |
-| --- | --- |
-| 🎥 **Inspect a video** | `Inspect this video and tell me its codec, resolution, duration and frame rate.` |
-| ✂️ **Cut without quality loss** | `Cut seconds 2 through 10 from this video without changing quality. Use the fastest lossless method available.` |
-| 🎯 **Make an exact cut** | `Create an accurate clip from exactly 2.0 seconds to 10.0 seconds.` |
-| ⚡ **Convert with hardware acceleration** | `Convert this video to a 1920px-wide H.264 MP4 using hardware acceleration if available.` |
-| 📈 **Check a long-running encode** | `Check the status of that video conversion.` |
-| 🛑 **Cancel a job** | `Cancel that video conversion.` |
-
-No FFmpeg command memorization. No separate MCP configuration. The model chooses the right native tool and FFmpeg does the work locally.
-
----
+The model chooses the operation; FFmpeg processes the media locally. No FFmpeg command memorisation or separate MCP configuration needed.
 
 ## 🚀 What it can do
 
@@ -113,6 +95,8 @@ That workflow is the core reason this project exists.
 
 ### Install from LM Studio Hub
 
+Already viewing this plugin in LM Studio? Make sure FFmpeg is installed, add the plugin if needed, and enable it under Integrations.
+
 1. Install FFmpeg and ffprobe locally. On macOS:
 
    ```bash
@@ -123,33 +107,6 @@ That workflow is the core reason this project exists.
 3. Enable **Local Video Tools** under LM Studio **Integrations**.
 
 > Local Video Tools is a **native LM Studio plugin**. You do **not** need to clone the repository, install Node.js, or add it to `mcp.json` when installing from the Hub.
-
-### Develop from source
-
-### Requirements
-
-- LM Studio with native TypeScript plugin support
-- Node.js 22 or newer
-- The LM Studio `lms` CLI available on your `PATH`
-- FFmpeg and ffprobe installed locally
-
-Clone and test:
-
-```bash
-git clone https://github.com/sahansera/lmstudio-local-video-tools.git
-cd lmstudio-local-video-tools
-npm ci
-npm run typecheck
-npm test
-```
-
-Install/run the development build in LM Studio:
-
-```bash
-lms dev --install
-```
-
-Then enable **Local Video Tools** under LM Studio **Integrations**.
 
 ---
 
@@ -267,7 +224,36 @@ Potential next steps include:
 - broader acceleration testing
 - expanded integration coverage
 
-See the full [roadmap](docs/roadmap.md).
+See the full [roadmap](https://github.com/sahansera/lmstudio-local-video-tools/blob/main/docs/roadmap.md).
+
+---
+
+## Develop from source
+
+### Requirements
+
+- LM Studio with native TypeScript plugin support
+- Node.js 22 or newer
+- The LM Studio `lms` CLI available on your `PATH`
+- FFmpeg and ffprobe installed locally
+
+Clone and test:
+
+```bash
+git clone https://github.com/sahansera/lmstudio-local-video-tools.git
+cd lmstudio-local-video-tools
+npm ci
+npm run typecheck
+npm test
+```
+
+Install/run the development build in LM Studio:
+
+```bash
+lms dev --install
+```
+
+Then enable **Local Video Tools** under LM Studio **Integrations**.
 
 ---
 
@@ -275,16 +261,8 @@ See the full [roadmap](docs/roadmap.md).
 
 Contributions, focused feature proposals, and reproducible bug reports are welcome.
 
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Security-sensitive issues should follow [SECURITY.md](SECURITY.md) rather than being reported publicly.
+Please read [CONTRIBUTING.md](https://github.com/sahansera/lmstudio-local-video-tools/blob/main/CONTRIBUTING.md) before opening a pull request. Security-sensitive issues should follow [SECURITY.md](https://github.com/sahansera/lmstudio-local-video-tools/blob/main/SECURITY.md) rather than being reported publicly.
 
 ---
 
-<div align="center">
-
-### 🎬 Reliable video processing for your local AI.
-
-[Download the latest release](https://github.com/sahansera/lmstudio-local-video-tools/releases/tag/v0.1.3) · [Report a bug](https://github.com/sahansera/lmstudio-local-video-tools/issues/new?template=bug_report.yml) · [Request a feature](https://github.com/sahansera/lmstudio-local-video-tools/issues/new?template=feature_request.yml)
-
-MIT licensed.
-
-</div>
+**Open source under the [MIT licence](https://github.com/sahansera/lmstudio-local-video-tools/blob/main/LICENSE).** If you find the plugin useful, consider [starring the repository](https://github.com/sahansera/lmstudio-local-video-tools) or sharing feedback.
