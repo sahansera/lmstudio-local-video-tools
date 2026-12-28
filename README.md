@@ -8,7 +8,7 @@ An open-source, native LM Studio plugin powered by FFmpeg. Process videos on you
 
 Native LM Studio plugin · Local processing · MIT licence · Early preview
 
-[Latest release](https://github.com/sahansera/lmstudio-local-video-tools/releases/latest) · [Build status](https://github.com/sahansera/lmstudio-local-video-tools/actions/workflows/test.yml) · [Changelog](https://github.com/sahansera/lmstudio-local-video-tools/blob/main/CHANGELOG.md)
+[v0.1.3 (early preview)](https://github.com/sahansera/lmstudio-local-video-tools/releases/tag/v0.1.3) · [All releases](https://github.com/sahansera/lmstudio-local-video-tools/releases) · [Build status](https://github.com/sahansera/lmstudio-local-video-tools/actions/workflows/test.yml) · [Changelog](https://github.com/sahansera/lmstudio-local-video-tools/blob/main/CHANGELOG.md)
 
 ## Try it in LM Studio
 
@@ -26,8 +26,8 @@ The model chooses the operation; FFmpeg processes the media locally. No FFmpeg c
 ## 🚀 What it can do
 
 - 🎬 **Inspect video** — codec, resolution, duration, frame rate, bitrate, audio metadata, and encoder capabilities.
-- ✂️ **Fast lossless trimming** — stream copy with `-c copy` when re-encoding is unnecessary.
-- 🎯 **Accurate clipping** — precise boundaries using background re-encoding.
+- ✂️ **Fast lossless trimming** — stream copy with `-c copy` preserves source quality, but cut boundaries may be affected by source keyframes.
+- 🎯 **Accurate clipping** — background re-encoding for more precise cut boundaries.
 - 🔄 **Convert & resize** — H.264 or HEVC with optional aspect-ratio-preserving resize.
 - ⚡ **Use hardware encoders** — Apple VideoToolbox, NVIDIA NVENC, and Intel Quick Sync when available.
 - 📎 **Use LM Studio attachments** — attached videos are staged safely into the plugin working directory.
@@ -103,8 +103,19 @@ Already viewing this plugin in LM Studio? Make sure FFmpeg is installed, add the
    brew install ffmpeg
    ```
 
+   Verify both executables are available (on macOS, Windows or Linux):
+
+   ```bash
+   ffmpeg -version
+   ffprobe -version
+   ```
+
+   If LM Studio cannot find them, set the executable paths in the plugin configuration.
+
 2. Open [Local Video Tools on LM Studio Hub](https://lmstudio.ai/sahansera/local-video-tools) and select **Run in LM Studio**.
 3. Enable **Local Video Tools** under LM Studio **Integrations**.
+4. Load a model that supports tool calling, attach a video and ask it to inspect or convert the file using the examples above.
+5. For a conversion or accurate clip, ask the model to check the returned job ID until the job completes. The status result includes the output path. By default, generated files are saved in `local-video-tools/outputs` inside LM Studio's working directory.
 
 > Local Video Tools is a **native LM Studio plugin**. You do **not** need to clone the repository, install Node.js, or add it to `mcp.json` when installing from the Hub.
 
@@ -117,7 +128,7 @@ The tool surface is deliberately small so local models have fewer overlapping ch
 | Tool | Purpose | Execution |
 | --- | --- | --- |
 | `inspect_video` | Read video/audio metadata and FFmpeg capabilities | Foreground |
-| `clip_video` | Fast lossless or accurate clipping | Foreground or background |
+| `clip_video` | Fast stream-copy (keyframe-limited) or accurate re-encoded clipping | Foreground or background |
 | `convert_video` | Convert to H.264/HEVC and optionally resize | Background |
 | `video_job_status` | Read progress, speed, result, and errors | Foreground |
 | `cancel_video_job` | Cancel a running FFmpeg job | Foreground |
@@ -254,6 +265,14 @@ lms dev --install
 ```
 
 Then enable **Local Video Tools** under LM Studio **Integrations**.
+
+---
+
+## Related resources
+
+- [Discover LM Studio plugins and MCP servers](https://aitools.sahansera.dev/) — explore the independent Local AI Tools directory.
+- [How to find LM Studio plugins and MCP servers](https://sahansera.dev/finding-lm-studio-plugins/) — a practical guide, including a Local Video Tools example.
+- [Explore my other open-source projects](https://sahansera.dev/projects/).
 
 ---
 
